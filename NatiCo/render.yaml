@@ -1,0 +1,27 @@
+# Despliegue del backend en Render (Blueprint). El frontend va en Vercel.
+services:
+  - type: web
+    name: natico-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: DATABASE_URL          # cadena de conexión de Neon
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS          # URL de Vercel, p. ej. https://natico.vercel.app
+        sync: false
+      - key: SUPERADMIN_USERNAME
+        value: "@superadmin"
+      - key: SUPERADMIN_PASSWORD
+        sync: false
+      - key: SUPERADMIN_FULL_NAME
+        value: Programador NatiCo
+      - key: SUPERADMIN_EMAIL
+        value: superadmin@natico.app

@@ -1,0 +1,13 @@
+ESPACIO PARA EL LOGO DE NATICO
+==============================
+
+Para poner el logo, copia tu archivo en esta carpeta con el nombre:
+
+    logo.png
+
+(también puedes cambiar la ruta en src/components/common/LogoSlot.jsx -> LOGO_SRC,
+por ejemplo a /logo.svg).
+
+Mientras no exista ese archivo, la aplicación muestra un recuadro con un ícono
+marcando dónde irá el logo (barra flotante, pantalla de acceso). Recomendado:
+imagen cuadrada, fondo transparente, mínimo 256x256 px.
