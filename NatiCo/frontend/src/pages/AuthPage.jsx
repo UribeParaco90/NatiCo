@@ -12,6 +12,7 @@ import RecoverPasswordModal from '../components/auth/RecoverPasswordModal'
 export default function AuthPage() {
   const [mode, setMode] = useState('login')
   const [recover, setRecover] = useState(false)
+
   // Al abrir la página se "despierta" el servidor para que el login no espere
   useEffect(() => { wakeServer() }, [])
 
