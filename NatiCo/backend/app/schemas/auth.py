@@ -11,7 +11,7 @@ class LoginRequest(BaseModel):
     username: str = Field(min_length=1, max_length=50)
     password: str = Field(min_length=1, max_length=64)
 
-        @field_validator("username")
+    @field_validator("username")
     @classmethod
     def _norm(cls, v: str) -> str:
         """Acepta '@usuario' (se normaliza) o un correo electrónico (queda sin '@' inicial)."""
