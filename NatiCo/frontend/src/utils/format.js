@@ -29,7 +29,8 @@ export const todayISO = () => new Date().toLocaleDateString('sv-SE', { timeZone:
 /** Convierte el error de axios en un texto legible en español */
 export const errorMessage = (err) => {
   const detail = err?.response?.data?.detail
-  if (!err?.response) return 'No se pudo conectar con el servidor. Revisa tu conexión.'
+  if (err?.code === 'ECONNABORTED') return 'El servidor tardó demasiado en responder. Intenta de nuevo en unos segundos.'
+  if (!err?.response) return 'No se pudo conectar con el servidor. Revisa tu conexión o inténtalo de nuevo en un momento.'
   if (typeof detail === 'string') return detail
   if (Array.isArray(detail) && detail.length) {
     return detail

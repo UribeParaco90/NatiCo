@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { wakeServer } from '../api/authApi'
 import { Ban, CheckCircle2, Copy, Loader2, Plus, UserCog } from 'lucide-react'
 import IslandCard from '../common/IslandCard'
 import DataTable from '../common/DataTable'

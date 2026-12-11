@@ -1,6 +1,6 @@
 """Autenticación pública: login, registro de socio y recuperación de contraseña."""
 from fastapi import APIRouter, Depends, HTTPException, Request, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -44,7 +44,9 @@ async def build_user_out(session: AsyncSession, user: User) -> UserOut:
 @router.post("/login", response_model=TokenResponse)
 async def login(data: LoginRequest, request: Request, session: AsyncSession = Depends(get_session)):
     rate_limit(f"login:{client_ip(request)}:{data.username}", max_attempts=10, window_seconds=600)
-    user = (await session.execute(select(User).where(User.username == data.username))).scalar_one_or_none()
+    # Un @usuario siempre empieza por "@"; si no, es un correo electrónico.
+    column = User.username if data.username.startswith("@") else func.lower(User.email)
+    user = (await session.execute(select(User).where(column == data.username))).scalar_one_or_none()
     if user is None or not verify_password(data.password, user.password_hash):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Usuario o contraseña incorrectos")
     if not user.is_active:

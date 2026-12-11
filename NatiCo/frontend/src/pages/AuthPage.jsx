@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { wakeServer } from '../api/authApi'
 import { PiggyBank, Ticket, Landmark } from 'lucide-react'
 import LogoSlot from '../components/common/LogoSlot'
 import IslandCard from '../components/common/IslandCard'
@@ -11,6 +12,8 @@ import RecoverPasswordModal from '../components/auth/RecoverPasswordModal'
 export default function AuthPage() {
   const [mode, setMode] = useState('login')
   const [recover, setRecover] = useState(false)
+  // Al abrir la página se "despierta" el servidor para que el login no espere
+  useEffect(() => { wakeServer() }, [])
 
   return (
     <div className="nt-shell nt-shell--auth">

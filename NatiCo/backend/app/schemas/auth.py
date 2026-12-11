@@ -11,10 +11,13 @@ class LoginRequest(BaseModel):
     username: str = Field(min_length=1, max_length=50)
     password: str = Field(min_length=1, max_length=64)
 
-    @field_validator("username")
+        @field_validator("username")
     @classmethod
     def _norm(cls, v: str) -> str:
-        return normalize_username(v)
+        """Acepta '@usuario' (se normaliza) o un correo electrónico (queda sin '@' inicial)."""
+        v = (v or "").strip().lower()
+        body = v.lstrip("@")
+        return body if "@" in body else normalize_username(v)
 
 
 class RegisterSocioRequest(BaseModel):

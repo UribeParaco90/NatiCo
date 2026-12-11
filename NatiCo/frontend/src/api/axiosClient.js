@@ -5,7 +5,7 @@ export const USER_KEY = 'natico_user'
 
 const axiosClient = axios.create({
   baseURL: (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, ''),
-  timeout: 30000, // Render (plan gratuito) puede tardar en despertar
+  timeout: 90000, // Render (plan gratuito) tarda hasta ~1 min en despertar tras un rato sin uso
 })
 
 axiosClient.interceptors.request.use((config) => {
